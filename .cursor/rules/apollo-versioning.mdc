@@ -1,0 +1,46 @@
+---
+description: ApolloV1 versioning and multi-terminal Advisors folder sync
+globs: **/ApolloV1.mq5
+alwaysApply: false
+---
+
+# ApolloV1 Version Tagging & Source Alignment
+
+On EVERY fix or adjustment to `ApolloV1.mq5`, do BOTH before finishing:
+
+## 1. Bump version (canonical file only)
+
+1. **Bump all three** (keep in sync):
+   - `#property version` (e.g. `"1.05"` -> `"1.06"`)
+   - `#define APOLLO_VERSION` (same string)
+   - `#define APOLLO_VERSION_INT` (e.g. `105` -> `106`)
+
+2. **Add a changelog line** at the top (newest first):
+   ```
+   // v1.06 | YYYY-MM-DD | Short description of what changed
+   ```
+
+3. **Update** `#property description` to include current version (e.g. `| v1.06`).
+
+4. **OnInit log** must use `APOLLO_VERSION` — never hardcode version strings elsewhere.
+
+Patch increment: bug fix or small tweak = +0.01. Never change ApolloV1 code without bumping the version tag.
+
+## 2. Align source to ALL Advisors folders (mandatory)
+
+**Canonical source** (edit here first):
+```
+C:\Users\Owner\AppData\Roaming\MetaQuotes\Terminal\73B7A2420D6397DFF9014A20F1201F97\MQL5\Experts\Advisors\ApolloV1.mq5
+```
+
+**Always copy the canonical file to every target** after any edit:
+```
+...\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Experts\Advisors\ApolloV1.mq5
+C:\CURSOR\Cursor - Trade-EA\MQL5\Experts\Advisors\ApolloV1.mq5
+```
+
+If a new MT5 terminal Advisors folder appears, add it to the sync list.
+
+Never leave terminals on different ApolloV1 versions. All `.mq5` copies must be byte-identical after each change.
+
+**Note:** `.ex5` compiled files are per-terminal — user must press F7 in MetaEditor on each terminal after sync.

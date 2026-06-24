@@ -1,0 +1,10 @@
+# MetaTrader compiled / local terminal copies
+*.ex5
+*.ex4
+
+# Word temp files
+~$*.docx
+
+# OS / editor
+Thumbs.db
+.DS_Store
